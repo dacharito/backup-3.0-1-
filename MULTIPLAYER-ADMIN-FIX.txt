@@ -1,0 +1,19 @@
+Познай цената — Multiplayer repair
+
+Замени в httpdocs:
+- app/admin/page.tsx
+- app/multiplayer/page.tsx
+
+Добави:
+- app/api/admin/multiplayer/route.ts
+
+След това изпълни npm run build в Plesk. Ако build е успешен, натисни Restart App.
+
+Admin > Multiplayer:
+- списък на до 300 последни стаи
+- принудително затваряне (status=cancelled)
+- изтриване на стая и свързаните guesses/results/players/rounds
+
+Клиентската multiplayer страница проверява валидността на отговора и room.id, за да избегне срив при липсващи данни.
+
+Не се добавя SQL миграция. Очаква се текущата multiplayer схема да е инсталирана.

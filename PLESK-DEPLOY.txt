@@ -1,0 +1,22 @@
+Познай цената — Plesk deployment
+
+1) Качете съдържанието на този ZIP в Application Root /httpdocs.
+2) В Plesk Node.js настройте Startup File: app.js, Application Mode: production.
+3) Изберете Node.js 22 LTS, ако е наличен; иначе текущата 21.7.3 може да се използва за първи тест, но е препоръчително обновяване до LTS.
+4) Добавете environment variables/secrets в Plesk (не в ZIP):
+   NEXT_PUBLIC_SUPABASE_URL
+   NEXT_PUBLIC_SUPABASE_ANON_KEY
+   SUPABASE_SERVICE_ROLE_KEY (secret)
+   ADMIN_PASSWORD (secret)
+   ADMIN_SESSION_SECRET (secret)
+   APIFORCAR_KEY (secret, само ако ще се използва импортът)
+   IMPORT_SECRET (secret, само ако ще се използва импортът)
+   PUBLISH_IMPORTED_LISTINGS=false
+5) Използвайте Plesk > Run Node.js commands за `npm install` (или `npm ci`), след това `npm run build`.
+6) След успешен build натиснете Enable Node.js / Restart App.
+7) Включете HTTPS/Let's Encrypt в Plesk и настройте пренасочване към HTTPS.
+
+Важно:
+- Не качвайте .env.local, node_modules или .next.
+- Не променяйте/изтривайте Supabase таблици. Приложете само миграции, които още не са изпълнени.
+- Този ZIP е deployment-prepared, но production build не е изпълнен в тази среда (npm install не завърши поради timeout). Проверете build логовете в Plesk преди пускане.

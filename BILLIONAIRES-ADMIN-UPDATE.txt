@@ -1,0 +1,22 @@
+WORLD BILLIONAIRES + ADMIN EDITOR UPDATE
+
+1) Supabase:
+Run supabase/migrations/20261226_billionaire_admin.sql in SQL Editor.
+
+2) Replace these files in Plesk:
+- app/admin/page.tsx
+- app/api/admin/billionaires/route.ts (new folder/file)
+- app/api/world-billionaires/route.ts
+
+3) Build:
+npm run build
+If successful, Restart App.
+
+Admin:
+Open /admin and choose the "Billionaires" tab.
+The first load fetches the latest RTB list. Edit name, country, industry, photo URL, original bio, Bulgarian bio and active/inactive status.
+"Преведи на български" fetches the RTB profile biography if it is not already loaded, translates it with MyMemory, and fills the Bulgarian field. Press "Запази промените" to persist it.
+Saved overrides are stored in public.billionaire_content and are not overwritten by RTB refreshes.
+
+Note:
+Net worth and rank continue to come from RTB live data and are not editable, to avoid changing the answer used for scoring. Name/country/industry/bio/image are editable. Active=false excludes a person from new game questions.

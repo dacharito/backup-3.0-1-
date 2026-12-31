@@ -1,0 +1,9 @@
+ПОПРАВКА НА АВТОМАТИЧНОТО ИЗТЕГЛЯНЕ НА БИОГРАФИИ
+
+1. В Plesk отвори File Manager -> httpdocs -> app -> api -> admin -> billionaires.
+2. Замени route.ts с файла от тази папка (запазва се пътят app/api/admin/billionaires/route.ts).
+3. В Plesk -> Node.js изпълни npm run build.
+4. Ако build е успешен, натисни Restart App.
+5. В Admin -> Billionaires отвори Elon Musk и натисни „Преведи на български“.
+
+Не добавяй API key за преводач засега. Тази поправка променя само изтеглянето на оригиналната биография: проверява и двата RTB endpoint-а (/info и /bio), както прави игровият API, и поддържа вложени формати на JSON отговора.
